@@ -1,0 +1,19 @@
+form{
+    display: flex;
+}
+
+input,label{
+    margin: 25px;
+}
+
+button{
+    padding: 10px;
+    background-color: white;
+    color: black;
+    height: 55px;
+}
+
+.error {
+  color: red;
+  font-size: 0.85rem;
+}

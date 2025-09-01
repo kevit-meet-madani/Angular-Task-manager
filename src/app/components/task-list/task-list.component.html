@@ -1,0 +1,48 @@
+<app-task-form (add)="addTask($event)"></app-task-form>
+
+<h1>Task List</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <td>Id</td>
+            <td>Title</td>
+            <td>Status</td>
+            <td>Due-Date</td>
+            <td>Delete operation</td>
+            <td>Change task status</td>
+        </tr>
+    </thead>
+    
+    <tbody>
+        <tr *ngFor="let task of tasks | statusFilter" [appApplight]="task.status">
+             <td>
+                Id:{{task.id}}
+             </td>
+
+            <td>
+                Title:{{task.title}}
+            </td>
+
+            <td>
+                Status : {{task.status}}
+            </td>
+
+            <td>
+               Due-Date:{{task.dueDate}}
+            </td>
+
+            <td>
+               <button (click)="onDelete(task.id)">
+                Delete
+              </button>
+            </td>
+
+           <td>
+              <button (click)="onChange(task)" [routerLink]="['/edit',task.id]">
+                 Chage status
+             </button>
+           </td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,30 @@
+<form [formGroup]="updatetask" (ngSubmit)="OnSubmit()">
+    <label for="id">Id : </label>
+    <input type="number" formControlName="id" #id> 
+
+    <label for="Title">Title : </label>
+    <input type="text" formControlName="title" #Title>
+    <div *ngIf="updatetask.get('title')?.invalid" class="error">
+      <div *ngIf="updatetask.get('title')?.errors?.['required']">
+           Required
+      </div>
+    </div>
+
+    <label for="Status">Status : </label>
+    <input type="text" formControlName="status" #Status>
+    <div *ngIf="updatetask.get('status')?.invalid" class="error">
+      <div *ngIf="updatetask.get('status')?.errors?.['required']">
+           Required
+      </div>
+    </div>
+
+    <label for="DueDate">Due-Date : </label>
+    <input type="date" formControlName="dueDate" #DueDate>
+    <div *ngIf="updatetask.get('dueDate')?.invalid" class="error">
+      <div *ngIf="updatetask.get('dueDate')?.errors?.['required']">
+           Required
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="updatetask.invalid">Update</button>
+</form>

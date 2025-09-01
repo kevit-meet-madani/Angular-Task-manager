@@ -1,0 +1,30 @@
+<form [formGroup]="taskform" (ngSubmit)="OnSubmit()">
+    <label for="id">Id : </label>
+    <input type="number" formControlName="id" #id> 
+
+    <label for="Title">Title : </label>
+    <input type="text" formControlName="title" #Title>
+    <div *ngIf="taskform.get('title')?.invalid" class="error">
+      <div *ngIf="taskform.get('title')?.errors?.['required']">
+           Required
+      </div>
+    </div>
+
+    <label for="Status">Status : </label>
+    <input type="text" formControlName="status" #Status>
+    <div *ngIf="taskform.get('status')?.invalid" class="error">
+      <div *ngIf="taskform.get('status')?.errors?.['required']">
+           Required
+      </div>
+    </div>
+
+    <label for="DueDate">Due-Date : </label>
+    <input type="date" formControlName="dueDate" #DueDate>
+    <div *ngIf="taskform.get('dueDate')?.invalid" class="error">
+      <div *ngIf="taskform.get('dueDate')?.errors?.['required']">
+           Required
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="taskform.invalid">Add</button>
+</form>
